@@ -1,6 +1,9 @@
 import PocketBase, { type SendOptions } from 'pocketbase';
 
-const POCKETBASE_API_URL = 'http://localhost:8090';
+// In development PocketBase runs on its own port; in production it is reached
+// through the published site's own origin (Hostinger's managed PocketBase
+// backend takes over the /api and /_ paths of the domain), unless overridden.
+const POCKETBASE_API_URL = import.meta.env.VITE_POCKETBASE_URL ?? (import.meta.env.DEV ? 'http://localhost:8090' : '');
 
 const pocketbaseClient = new PocketBase(POCKETBASE_API_URL);
 
