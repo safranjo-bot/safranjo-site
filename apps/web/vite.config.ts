@@ -5,18 +5,11 @@ import { reactRouter } from '@react-router/dev/vite';
 import { defineConfig, type Plugin } from 'vite';
 import { AllowedEditorOrigins } from './plugins/horizons-runtime/editor-origins.js';
 import horizonsRuntimePlugin from './plugins/horizons-runtime/vite-plugin-horizons-runtime.js';
-import sessionJournalPlugin from './plugins/session-journal/vite-plugin-session-journal.js';
-import editModeDevPlugin from './plugins/visual-editor/vite-plugin-edit-mode.js';
-import inlineEditPlugin from './plugins/visual-editor/vite-plugin-react-inline-editor.js';
-import buildGuardPlugin from './plugins/vite-plugin-build-guard.js';
 import devHeadersPlugin from './plugins/vite-plugin-dev-headers.js';
 import horizonsLoggerPlugin from './plugins/vite-plugin-horizons-logger.js';
-import iframeRouteRestorationPlugin from './plugins/vite-plugin-iframe-route-restoration.js';
-import pocketbaseAuthPlugin from './plugins/vite-plugin-pocketbase-auth.js';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const monorepoRoot = path.resolve(__dirname, '../..');
-const isDev = process.env.NODE_ENV !== 'production';
 
 // Vite serves public files only at their exact path; the published site also serves this shell at `/checkout/`.
 const domainCheckoutDevPlugin: Plugin = {
@@ -90,16 +83,6 @@ export default defineConfig({
 	},
 	plugins: [
 		horizonsLoggerPlugin(),
-		...(isDev
-			? [
-				inlineEditPlugin(),
-				editModeDevPlugin(),
-				iframeRouteRestorationPlugin(),
-				pocketbaseAuthPlugin(),
-				sessionJournalPlugin(),
-				buildGuardPlugin(),
-			]
-			: []),
 		horizonsRuntimePlugin(),
 		devHeadersPlugin(),
 		domainCheckoutDevPlugin,
