@@ -69,6 +69,9 @@ export function seo({ matches, location }: SeoArgs, input: SeoInput): MetaDescri
 		{ property: 'og:title', content: input.title },
 		{ property: 'og:description', content: input.description },
 		{ property: 'og:type', content: input.type ?? 'website' },
+		{ property: 'og:locale', content: 'pt_BR' },
+		{ property: 'og:site_name', content: 'Safranjo Consultoria' },
+		{ name: 'robots', content: input.noindex ? 'noindex' : 'index, follow, max-image-preview:large, max-snippet:-1' },
 		{ name: 'twitter:card', content: imageUrl ? 'summary_large_image' : 'summary' },
 		{ name: 'twitter:title', content: input.title },
 		{ name: 'twitter:description', content: input.description },
@@ -82,9 +85,6 @@ export function seo({ matches, location }: SeoArgs, input: SeoInput): MetaDescri
 		tags.push({ property: 'og:image', content: imageUrl }, { name: 'twitter:image', content: imageUrl });
 	}
 
-	if (input.noindex) {
-		tags.push({ name: 'robots', content: 'noindex' });
-	}
 
 	for (const block of [input.jsonLd ?? []].flat()) {
 		tags.push({ 'script:ld+json': block });

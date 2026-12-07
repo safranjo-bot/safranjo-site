@@ -23,9 +23,13 @@ export const links: Route.LinksFunction = () => [
 		href: 'https://fonts.gstatic.com',
 		crossOrigin: 'anonymous',
 	},
+	// The hero (LCP) image comes from this host: open the connection early.
+	{ rel: 'preconnect', href: 'https://images.hostinger.com', crossOrigin: 'anonymous' },
+	// One variable-font file covers every weight the CSS uses (400–800), instead of
+	// eight static files requested one by one.
 	{
 		rel: 'stylesheet',
-		href: 'https://fonts.googleapis.com/css2?family=Archivo:wght@300;400;450;500;600;700;800;900&display=swap',
+		href: 'https://fonts.googleapis.com/css2?family=Archivo:wght@400..800&display=swap',
 	},
 ];
 
