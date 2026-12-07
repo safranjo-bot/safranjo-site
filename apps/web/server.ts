@@ -255,7 +255,20 @@ const serveProduction = async () => {
 	return async () => {};
 };
 
-const closeDependencies = isDevelopment ? await serveDevelopment() : await serveProduction();
+// No top-level await: Hostinger's Node.js process manager (lsnode.js) loads this
+// entry file with require(), which cannot handle an ESM graph with a pending
+// top-level await (ERR_REQUIRE_ASYNC_MODULE). Starting the server from a plain
+// (non-awaited) promise keeps this module's own evaluation synchronous.
+let closeDependencies: () => Promise<void> = async () => {};
+
+(isDevelopment ? serveDevelopment() : serveProduction())
+	.then((close) => {
+		closeDependencies = close;
+	})
+	.catch((error) => {
+		console.error('[server] failed to start', error);
+		process.exit(1);
+	});
 
 const shutdown = async () => {
 	activeServerApp?.realtime.close({ reason: 'server stopping' });
