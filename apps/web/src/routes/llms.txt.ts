@@ -29,7 +29,7 @@ export function loader({ request }: Route.LoaderArgs) {
 		'## Especialistas',
 		'',
 		'- **Josinaldo Santos** (Tecnologia e Processos): tecnologia, automação de processos e integração de sistemas; projetos no Brasil, América Latina e Europa. MBA em Gestão Estratégica e Econômica de Negócios (FGV).',
-		'- **Aline Barros** (Risco e Compliance): mais de 20 anos no mercado financeiro em prevenção a fraudes, PLD, análise de crédito e compliance. Pós em Riscos de Fraudes e Compliance (FIA).',
+		'- **Aline Barros** (Risco e Compliance): mais de 20 anos no mercado financeiro em prevenção a fraudes, PLD, análise de crédito e compliance. Pós-graduação em Riscos de Fraudes e Compliance (FIA).',
 		'',
 		'## Contato',
 		'',
